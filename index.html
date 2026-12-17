@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄宇顺 · 资源索引</title>
+<meta name="description" content="黄宇顺（202415009455）的三维场景、空间调研与资料索引：东苑食堂三维设计器与模型、景阳冈场景、资料清单、调研表与工具链接。">
+<style>
+  :root{
+    --bg:#f3f1ea;
+    --panel:#fffefb;
+    --ink:#14161b;
+    --ink-2:#3c414b;
+    --muted:#767b86;
+    --line:#ddd8cc;
+    --line-2:#ece8de;
+    --accent:#2e52ff;
+    --accent-ink:#1f3ad0;
+    --accent-soft:#e6eaff;
+    --ok:#0f7a52;
+    --ok-soft:#e2f4ec;
+    --warn:#9a6412;
+    --warn-soft:#fbf0dc;
+    --mono:"JetBrains Mono","Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --sans:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --radius:14px;
+    --shadow:0 1px 0 rgba(20,22,27,.04),0 10px 28px -18px rgba(20,22,27,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  .wrap{width:min(1220px,100% - 48px);margin:0 auto}
+  @media (max-width:720px){.wrap{width:min(1220px,100% - 32px)}}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(243,241,234,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;text-decoration:none}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .top-meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+  .top-nav{display:flex;gap:18px;font-size:13px;color:var(--ink-2)}
+  .top-nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  .top-nav a:hover{border-color:var(--accent);color:var(--accent-ink)}
+  @media (max-width:720px){.top-nav{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 34px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(46,82,255,.13),rgba(46,82,255,0) 62%);pointer-events:none}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--ink)}
+  h1{font-size:clamp(46px,8vw,104px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 10px;font-weight:800}
+  h1 .ghost{color:transparent;-webkit-text-stroke:1.5px rgba(20,22,27,.42)}
+  .hero-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;font-size:15px;color:var(--ink-2)}
+  .hero-sub .sid{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+  .hero p.lead{max-width:660px;margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+  .hero p.lead strong{color:var(--ink);font-weight:650}
+
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{flex:1 1 150px;padding:16px 0 14px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:750}
+  .stat span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .stat + .stat{padding-left:20px}
+
+  /* toolbar */
+  .toolbar{position:sticky;top:58px;z-index:20;background:rgba(243,241,234,.92);backdrop-filter:blur(12px);padding:16px 0 14px;border-bottom:1px solid var(--line-2)}
+  .search-row{display:flex;gap:12px;align-items:center}
+  .search{position:relative;flex:1}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+  .search input{width:100%;height:46px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 74px 0 40px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+  .search input::placeholder{color:#9a9ea8}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--bg)}
+  .count{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;min-width:92px;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{appearance:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;transition:all .15s;display:inline-flex;gap:6px;align-items:center}
+  .chip small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.on small{color:rgba(255,255,255,.6)}
+
+  /* grid */
+  main{padding:30px 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .card-wrap{position:relative;display:flex}
+  .card{display:flex;flex-direction:column;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;box-shadow:var(--shadow);min-height:214px}
+  a.card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(20,22,27,.45)}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card.off{background:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 8px,rgba(0,0,0,.012) 8px 16px),var(--panel);border-style:dashed;box-shadow:none;cursor:default}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .num{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .cat{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+  .cat.scene{background:var(--accent-soft);border-color:#cfd8ff;color:var(--accent-ink)}
+  .cat.doc{background:var(--ok-soft);border-color:#c4e6d7;color:var(--ok)}
+  .cat.spec{background:var(--warn-soft);border-color:#ecd7ae;color:var(--warn)}
+  .card h3{margin:0 0 7px;font-size:17px;line-height:1.35;letter-spacing:-.01em;font-weight:700;padding-right:26px}
+  .card p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.62;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line-2);border-radius:5px;padding:1px 7px;background:#faf9f5}
+  .code{font-family:var(--mono);font-size:11.5px;line-height:1.75;background:#15171c;color:#e7e9ee;border-radius:9px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+  .code .k{color:#9db0ff}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line-2);font-size:12px}
+  .host{font-family:var(--mono);font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .go{display:inline-flex;align-items:center;gap:4px;font-weight:650;color:var(--accent-ink);white-space:nowrap}
+  a.card:hover .go .arr{transform:translate(2px,-2px)}
+  .go .arr{display:inline-block;transition:transform .15s}
+  .off .go{color:var(--muted);font-weight:500}
+  .copy{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--muted);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,border-color .15s}
+  .card-wrap:hover .copy,.copy:focus-visible{opacity:1}
+  .copy:hover{color:var(--ink);border-color:var(--ink)}
+  .copy svg{width:13px;height:13px}
+  .copy.done{color:var(--ok);border-color:#9ed4bd}
+  @media (hover:none){.copy{opacity:1}}
+
+  .empty{display:none;text-align:center;padding:70px 0;color:var(--muted)}
+  .empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+  .empty.show{display:block}
+
+  /* notes & raw */
+  .after{margin-top:44px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  @media (max-width:860px){.after{grid-template-columns:1fr}}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .note h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono);font-weight:600;color:var(--muted);margin:0 0 12px}
+  .note p{margin:0;font-size:14px;color:var(--ink-2)}
+  .note code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line-2);padding:1px 5px;border-radius:4px}
+  .raw pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;color:var(--ink-2);max-height:170px;overflow:auto}
+  details summary{cursor:pointer;font-size:13px;color:var(--muted);margin-top:10px}
+  details summary:hover{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:12px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:10px}
+  .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .foot-in a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-in a:hover{color:var(--accent-ink);border-color:var(--accent)}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="brand-dot"></span>黄宇顺 · 资源索引</a>
+    <nav class="top-nav" aria-label="页内导航">
+      <a href="#all">全部资源</a>
+      <a href="#note">说明</a>
+      <a href="#raw">原始清单</a>
+    </nav>
+    <div class="top-meta">202415009455 / INDEX</div>
+  </div>
+</header>
+
+<section class="hero wrap" id="top">
+  <div class="eyebrow">Resource Index · 2026</div>
+  <h1>黄宇顺<br><span class="ghost">资源索引</span></h1>
+  <div class="hero-sub">
+    <span>城乡规划在读 · 三维场景 / 空间调研</span>
+    <span class="sid">学号 202415009455</span>
+  </div>
+  <p class="lead">把散落在 <strong>资料库</strong>、<strong>WorkBuddy 分享页</strong>、<strong>外部站点</strong>与<strong>本地归档</strong>里的三维场景、调研表和工具收进同一页。点开即用，不必翻文件夹。</p>
+  <div class="stats">
+    <div class="stat"><b id="s-all">17</b><span>条资源</span></div>
+    <div class="stat"><b id="s-live">12</b><span>条可在线直达</span></div>
+    <div class="stat"><b id="s-cat">4</b><span>个分类</span></div>
+    <div class="stat"><b>1</b><span>个站内直开应用</span></div>
+  </div>
+</section>
+
+<div class="toolbar" id="all">
+  <div class="wrap">
+    <div class="search-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="q" type="search" placeholder="搜索标题、说明、标签……" autocomplete="off" aria-label="搜索资源">
+        <kbd>/</kbd>
+      </div>
+      <div class="count" id="count">17 / 17</div>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="分类筛选"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty"><b>没有匹配的资源</b>换一个关键词，或者点「全部」回到完整清单。</div>
+
+  <section class="after" id="note">
+    <div class="note">
+      <h2>怎么用这一页</h2>
+      <p>带<b>「站内直开」</b>的卡片会在本站直接打开成果文件（东苑食堂三维设计器是单文件应用，跳转后即可交互）；标「资料库」的卡片跳转 WorkBuddy 资料库原文；虚线卡片是原始清单里<strong>没有附链接</strong>的条目，先把名字和说明留档，地址补上后同步更新 <code>resources.json</code> 即可。</p>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>三维场景</span>
+        <span><i style="background:var(--ok)"></i>资料与调研</span>
+        <span><i style="background:var(--warn)"></i>数据规范</span>
+        <span><i style="background:#b9bdc7"></i>工具与参考</span>
+      </div>
+      <p style="margin-top:12px">原始清单末尾的备注是「<strong>查询，整合</strong>」——这一页就是这次整合的结果。按 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。</p>
+    </div>
+    <div class="note raw" id="raw">
+      <h2>原始清单（原样留档）</h2>
+      <pre id="rawText"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>黄宇顺 · 202415009455</span>
+    <span><a href="https://github.com/LOFI8848/work-index" target="_blank" rel="noopener">github.com/LOFI8848/work-index</a> · 数据源 resources.json</span>
+  </div>
+</footer>
+
+<script>
+const CATS = {
+  scene: {label: '三维场景'},
+  doc:   {label: '资料与调研'},
+  tool:  {label: '工具与参考'},
+  spec:  {label: '数据规范'}
+};
+
+const RESOURCES = [
+  {n:1, cat:'scene', title:'东苑食堂 · 三维设计器', desc:'单文件网页版三维设计器，直接打开即可在浏览器里查看、操作食堂三维场景。', url:'apps/dongyuan-designer.html', tags:['单文件','浏览器直开','站内应用'], host:'本站直开', local:true},
+  {n:2, cat:'scene', title:'东苑食堂 · 三维模型', desc:'按 38 份施工图 DWG 1:1 还原，含一层与三层；建筑面积 3,908㎡、家具 264 件、墙段 86 段、总高 9.0m。', url:'https://www.workbuddy.cn/space/d/kDtUYn1iMnDz5DbAvEUOyS', tags:['DWG 1:1','Web 三维'], host:'workbuddy.cn'},
+  {n:3, cat:'scene', title:'东苑食堂 · Chili3D-CAD 模型包', desc:'Chili3D v0.8.0 建模成果包（zip，约 74MB）。原文件在本地归档，体积超限未随仓库上传。', url:'', tags:['Chili3D','zip 74MB','待补地址'], host:'本地归档'},
+  {n:4, cat:'scene', title:'景阳冈 · 武松打虎程序化场景', desc:'three.js 程序化叙事场景：地形、酒馆、山神庙、青石与枯树全部由代码生成，20 步剧情循环。', url:'https://www.workbuddy.cn/space/d/cM2p6p2nERnFt0n15FP6CA', tags:['three.js','程序化','index'], host:'workbuddy.cn'},
+  {n:5, cat:'scene', title:'720yun 全景漫游', desc:'720 云线上全景作品，浏览器直接进入 VR 场景漫游。', url:'https://www.720yun.com/vr/d73jt5hOvm3', tags:['全景','VR'], host:'720yun.com'},
+  {n:6, cat:'doc', title:'大场景与校园三维模型资料清单.xlsx', desc:'校园与大场景三维案例、开源项目、引擎工具与教程链接清单，覆盖 3DGS、倾斜摄影、Cesium 等方向。', url:'https://www.workbuddy.cn/space/d/Az0OrzV0mdaL9bae3obkUf', tags:['xlsx','资料清单','3DGS'], host:'workbuddy.cn'},
+  {n:7, cat:'doc', title:'南洋小吃街调研表.xlsx', desc:'现场调研空白模板：明细表可直接打印，覆盖现场采集、人流计数、消费者问卷、店主访谈与空间环境观察。', url:'https://www.workbuddy.cn/space/d/45FpmTxdQdFjB4MJrsddGH', tags:['xlsx','调研模板'], host:'workbuddy.cn'},
+  {n:8, cat:'tool', title:'豆包对话记录', desc:'豆包 thread 分享链接（xjkHmXo88Y6Re4Iq3）。', url:'https://www.doubao.com/thread/xjkHmXo88Y6Re4Iq3', tags:['对话','AI'], host:'doubao.com'},
+  {n:9, cat:'tool', title:'Pannellum', desc:'轻量开源全景 / 360° 图查看器，GitHub 开源项目，可嵌入网页。', url:'https://github.com/mpetroff/pannellum', tags:['GitHub','全景查看器','开源'], host:'github.com'},
+  {n:10, cat:'tool', title:'将 house-plan-designer 转为 skill', desc:'把户型图设计器封装成可复用 skill 的整理任务；原始清单未附链接。', url:'', tags:['skill','house-plan-designer','待补地址'], host:'本地'},
+  {n:11, cat:'tool', title:'整理 wusong-tiger-3d-prompts 笔记', desc:'武松打虎三维场景的提示词整理笔记（WorkBuddy 分享页）。', url:'https://workbuddy.link/p/WTmZtBnU3fBW08AGTpM3wW?shareId=dc4a0b04-5de6-40d3-9a78-5bc06c50a042&ext2=copy_link', tags:['提示词','笔记'], host:'workbuddy.link'},
+  {n:12, cat:'tool', title:'WorkBuddy 分享页 · tSqVBj0…', desc:'原始清单附带的 WorkBuddy 分享页链接，表中未给出标题。', url:'https://workbuddy.link/p/tSqVBj0ncoMNt5p3WQ5h6Y?shareId=22aa5c9d-73b1-4b86-997a-1e2f1a9cd203&ext2=copy_link', tags:['分享页'], host:'workbuddy.link'},
+  {n:13, cat:'tool', title:'整理手势 / 面部 / 身体动作控制库', desc:'动作控制库的整理任务；原始清单未附链接。', url:'', tags:['动作库','待补地址'], host:'本地'},
+  {n:14, cat:'tool', title:'【WorkBuddy】index × 3', desc:'原始清单中三次出现「index」条目，未附链接，合并为一张卡展示。', url:'', tags:['index','出现 3 次'], host:'本地'},
+  {n:15, cat:'spec', title:'店铺 / 档口数据结构字段', desc:'小吃街调研表配套的数据口径：三级业态分类读配置，价格取最小 / 最大 / 均值，营业状态为四态枚举。', url:'', tags:['数据规范','业态分类','价格'], host:'字段规范', code:'category_l1 / l2 / l3  (读配置)\nprice_min / price_max / price_avg\nstatus: 在营 / 暂停营业 / 停业 / 未开业'},
+  {n:16, cat:'doc', title:'东苑食堂 · CAD 改造成果表.csv', desc:'关联文档。DWG→DXF 解析 744 段墙线、按层高挤出体量、STL 导入 Chili3D 的逐项成果记录。', url:'https://www.workbuddy.cn/space/d/ElqJk2BVOMR1hKmN9MQntb', tags:['关联','CAD→STL'], host:'workbuddy.cn'},
+  {n:17, cat:'doc', title:'东苑食堂 · 空间采集工具交接提示词', desc:'关联文档。三层 65 个档口的 PWA 采集工具交接说明：数据模型、台账字段与红线。', url:'https://www.workbuddy.cn/space/d/TLz7yzg5op8a10ent2LMP4', tags:['关联','PWA','空间台账'], host:'workbuddy.cn'}
+];
+
+const RAW = `黄宇顺	202415009455	https://www.doubao.com/thread/xjkHmXo88Y6Re4Iq3		0	【WorkBuddy】index		【WorkBuddy】大场景与校园三维模型资料清单.xlsx	https://www.720yun.com/vr/d73jt5hOvm3	https://github.com/mpetroff/pannellum	"【WorkBuddy】将 house-plan-designer 转为 skill
+"	【WorkBuddy】index	【WorkBuddy】东苑食堂-三维设计器	【WorkBuddy】index	【WorkBuddy】东苑食堂-三维模型	【WorkBuddy】东苑食堂-Chili3D-CAD.zip	【WorkBuddy】东苑食堂-三维模型	category_l1/l2/l3(读配置)、price_min/max/avg、status(在营/暂停营业/停业/未开业)、	https://workbuddy.link/p/tSqVBj0ncoMNt5p3WQ5h6Y?shareId=22aa5c9d-73b1-4b86-997a-1e2f1a9cd203&ext2=copy_link	https://workbuddy.link/p/tSqVBj0ncoMNt5p3WQ5h6Y?shareId=22aa5c9d-73b1-4b86-997a-1e2f1a9cd203&ext2=copy_link	查询，整合	"【WorkBuddy】整理手势面部身体动作控制库
+"		【WorkBuddy】南洋小吃街调研表.xlsx	"【WorkBuddy】整理 wusong-tiger-3d-prompts 笔记
+https://workbuddy.link/p/WTmZtBnU3fBW08AGTpM3wW?shareId=dc4a0b04-5de6-40d3-9a78-5bc06c50a042&ext2=copy_link"				https://www.workbuddy.cn/space/d/cM2p6p2nERnFt0n15FP6CA?shareId=9e0d1e3b-e35c-4e4b-a0e1-460dbd7e8794&activity_share_code=04d751efbdc79014901254fb28c70d64&ext2=copy_link`;
+
+const grid = document.getElementById('grid');
+const chipsEl = document.getElementById('chips');
+const q = document.getElementById('q');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+let activeCat = 'all';
+let kw = '';
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hostOf = r => { if(!r.url) return r.host || '未提供链接';
+  if(r.local) return '本站直开';
+  try { return new URL(r.url).hostname.replace(/^www\./,''); } catch(e){ return '链接'; } };
+
+function stats(){
+  document.getElementById('s-all').textContent = RESOURCES.length;
+  document.getElementById('s-live').textContent = RESOURCES.filter(r => r.url).length;
+  document.getElementById('s-cat').textContent = Object.keys(CATS).length;
+  document.getElementById('rawText').textContent = RAW;
+}
+
+function renderChips(){
+  const counts = {all: RESOURCES.length};
+  Object.keys(CATS).forEach(k => counts[k] = RESOURCES.filter(r => r.cat === k).length);
+  const items = [{k:'all', label:'全部'}].concat(Object.keys(CATS).map(k => ({k, label:CATS[k].label})));
+  chipsEl.innerHTML = items.map(it => `<button class="chip${activeCat===it.k?' on':''}" data-cat="${it.k}" role="tab" aria-selected="${activeCat===it.k}">${it.label}<small>${counts[it.k]}</small></button>`).join('');
+}
+
+function cardHTML(r){
+  const cat = CATS[r.cat].label;
+  const linked = !!r.url;
+  const inner = `
+    <div class="card-top"><span class="num">${String(r.n).padStart(2,'0')}</span><span class="cat ${r.cat}">${cat}</span></div>
+    <h3>${esc(r.title)}</h3>
+    <p>${esc(r.desc)}</p>
+    ${r.code ? `<div class="code">${esc(r.code).replace(/^(category_l1[^\n]*)$/m,'<span class="k">$1</span>')}</div>` : ''}
+    <div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="card-foot">
+      <span class="host">${esc(hostOf(r))}</span>
+      ${linked ? `<span class="go">打开 <span class="arr">↗</span></span>` : `<span class="go">暂无在线地址</span>`}
+    </div>`;
+  const card = linked
+    ? `<a class="card" href="${esc(r.url)}" ${r.local ? '' : 'target="_blank" rel="noopener"'}>${inner}</a>`
+    : `<div class="card off">${inner}</div>`;
+  const copyBtn = linked
+    ? `<button class="copy" data-url="${esc(r.url)}" title="复制链接" aria-label="复制 ${esc(r.title)} 的链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>`
+    : '';
+  return `<div class="card-wrap" data-cat="${r.cat}">${card}${copyBtn}</div>`;
+}
+
+function render(){
+  const k = kw.trim().toLowerCase();
+  const list = RESOURCES.filter(r => {
+    if(activeCat !== 'all' && r.cat !== activeCat) return false;
+    if(!k) return true;
+    return (r.title + ' ' + r.desc + ' ' + r.tags.join(' ') + ' ' + (r.code || '')).toLowerCase().includes(k);
+  });
+  grid.innerHTML = list.map(cardHTML).join('');
+  countEl.textContent = `${list.length} / ${RESOURCES.length}`;
+  emptyEl.classList.toggle('show', list.length === 0);
+}
+
+chipsEl.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  activeCat = b.dataset.cat; renderChips(); render();
+});
+q.addEventListener('input', () => { kw = q.value; render(); });
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  if(e.key === 'Escape' && document.activeElement === q){ q.value = ''; kw = ''; q.blur(); render(); }
+});
+grid.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const url = b.dataset.url;
+  const full = url.startsWith('http') ? url : new URL(url, location.href).href;
+  try { await navigator.clipboard.writeText(full); } catch(err){
+    const ta = document.createElement('textarea'); ta.value = full; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1200);
+});
+
+stats(); renderChips(); render();
+</script>
+</body>
+</html>
